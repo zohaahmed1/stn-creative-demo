@@ -593,7 +593,7 @@ dash.loader('reddit_pk', {description: "Reads the totals row; spend is in millio
   const m = (answer && answer.data && answer.data.metrics && answer.data.metrics[0]) || {};
   const pc = m.conversion_purchase_clicks || 0, pv = m.conversion_purchase_views || 0;
   return [{spend: (m.spend || 0) / 1e6, clicks: m.clicks || 0, donations: pc + pv, donations_view: pv,
-    value: (m.conversion_purchase_total_value || 0) / 100,
+    value: (m.conversion_purchase_total_value || 0) * (1.3766 / 280),
     atc: (m.conversion_add_to_cart_clicks || 0) + (m.conversion_add_to_cart_views || 0)}];
 })});
 dash.loader('tiktok_us', {description: "Reads the totals row; text numbers become numbers.", fn: (({answer}) => {
@@ -614,7 +614,7 @@ dash.loader('tiktok_uk', {description: "Reads the totals row; text numbers becom
 dash.loader('tiktok_pk', {description: "Reads the totals row; text numbers become numbers.", fn: (({answer}) => {
   const m = (answer && answer.metrics && answer.metrics[0] && answer.metrics[0].metrics) || {};
   const f = (k) => parseFloat(m[k]) || 0;
-  return [{spend: f('spend'), clicks: f('clicks'), donations: f('complete_payment'), donations_view: null, value: f('total_complete_payment_rate'), atc: f('web_event_add_to_cart') + f('initiate_checkout')}];
+  return [{spend: f('spend'), clicks: f('clicks'), donations: f('complete_payment'), donations_view: null, value: f('total_complete_payment_rate') * (1.3766 / 280), atc: f('web_event_add_to_cart') + f('initiate_checkout')}];
 })});
 dash.loader('li_us', {description: "Reads the totals row. LinkedIn counts add to cart, checkout and donation together, so that count is kept apart from donations.", fn: (({answer}) => {
   const a = (answer && answer.analytics && answer.analytics[0]) || {};
@@ -878,7 +878,7 @@ dash.loader('reddit_pk_daily', {description: "Spend is in millionths and donatio
   const rows = ms.map((m) => ({date: m.date || null, ad_group_id: m.ad_group_id || null, ad_id: m.ad_id || null,
     spend: (m.spend || 0) / 1e6, clicks: m.clicks || 0, impressions: m.impressions || 0,
     donations: (m.conversion_purchase_clicks || 0) + (m.conversion_purchase_views || 0),
-    donations_view: m.conversion_purchase_views || 0, value: (m.conversion_purchase_total_value || 0) / 100}));
+    donations_view: m.conversion_purchase_views || 0, value: (m.conversion_purchase_total_value || 0) * (1.3766 / 280)}));
   return {rows, columns: ['date', 'ad_group_id', 'ad_id', 'spend', 'clicks', 'impressions', 'donations', 'donations_view', 'value'], truncated: more};
 })});
 dash.loader('reddit_pk_groups', {description: "Spend is in millionths and donation value in cents, so both are scaled to whole currency. Donations = click + view-through purchases.", fn: (({answer}) => {
@@ -887,7 +887,7 @@ dash.loader('reddit_pk_groups', {description: "Spend is in millionths and donati
   const rows = ms.map((m) => ({date: m.date || null, ad_group_id: m.ad_group_id || null, ad_id: m.ad_id || null,
     spend: (m.spend || 0) / 1e6, clicks: m.clicks || 0, impressions: m.impressions || 0,
     donations: (m.conversion_purchase_clicks || 0) + (m.conversion_purchase_views || 0),
-    donations_view: m.conversion_purchase_views || 0, value: (m.conversion_purchase_total_value || 0) / 100}));
+    donations_view: m.conversion_purchase_views || 0, value: (m.conversion_purchase_total_value || 0) * (1.3766 / 280)}));
   return {rows, columns: ['date', 'ad_group_id', 'ad_id', 'spend', 'clicks', 'impressions', 'donations', 'donations_view', 'value'], truncated: more};
 })});
 dash.loader('reddit_pk_groupnames', {description: "Reads every page of the list and keeps each id with its name.", fn: (async ({answer, call, args, ...rest}) => {
@@ -909,7 +909,7 @@ dash.loader('reddit_pk_ads', {description: "Spend is in millionths and donation 
   const rows = ms.map((m) => ({date: m.date || null, ad_group_id: m.ad_group_id || null, ad_id: m.ad_id || null,
     spend: (m.spend || 0) / 1e6, clicks: m.clicks || 0, impressions: m.impressions || 0,
     donations: (m.conversion_purchase_clicks || 0) + (m.conversion_purchase_views || 0),
-    donations_view: m.conversion_purchase_views || 0, value: (m.conversion_purchase_total_value || 0) / 100}));
+    donations_view: m.conversion_purchase_views || 0, value: (m.conversion_purchase_total_value || 0) * (1.3766 / 280)}));
   return {rows, columns: ['date', 'ad_group_id', 'ad_id', 'spend', 'clicks', 'impressions', 'donations', 'donations_view', 'value'], truncated: more};
 })});
 dash.loader('reddit_pk_adnames', {description: "Reads every page of the list and keeps each id with its name.", fn: (async ({answer, call, args, ...rest}) => {
@@ -942,9 +942,9 @@ dash.loader('tiktok_uk_daily', {description: "One row per day; text numbers beco
   return {date: String(r.dimensions && r.dimensions.stat_time_day || '').slice(0, 10), spend: +m.spend || 0, clicks: +m.clicks || 0, donations: +m.complete_payment || 0, value: +m.total_complete_payment_rate || 0, atc: (+m.web_event_add_to_cart || 0) + (+m.initiate_checkout || 0)}; }))});
 dash.loader('tiktok_pk_ads', {description: "One row per ad; text numbers become numbers and the id prefix TikTok adds to ad names is removed.", fn: (({answer}) => (answer && answer.metrics || []).map((r) => { const m = r.metrics || {};
   return {ad_id: r.dimensions && r.dimensions.ad_id, ad_name: String(m.ad_name || '').replace(/^\d+_/, ''), group: m.adgroup_name, campaign: m.campaign_name,
-    spend: +m.spend || 0, clicks: +m.clicks || 0, impressions: +m.impressions || 0, donations: +m.complete_payment || 0, value: +m.total_complete_payment_rate || 0, atc: (+m.web_event_add_to_cart || 0) + (+m.initiate_checkout || 0)}; }))});
+    spend: +m.spend || 0, clicks: +m.clicks || 0, impressions: +m.impressions || 0, donations: +m.complete_payment || 0, value: (+m.total_complete_payment_rate || 0) * (1.3766 / 280), atc: (+m.web_event_add_to_cart || 0) + (+m.initiate_checkout || 0)}; }))});
 dash.loader('tiktok_pk_daily', {description: "One row per day; text numbers become numbers.", fn: (({answer}) => (answer && answer.metrics || []).map((r) => { const m = r.metrics || {};
-  return {date: String(r.dimensions && r.dimensions.stat_time_day || '').slice(0, 10), spend: +m.spend || 0, clicks: +m.clicks || 0, donations: +m.complete_payment || 0, value: +m.total_complete_payment_rate || 0, atc: (+m.web_event_add_to_cart || 0) + (+m.initiate_checkout || 0)}; }))});
+  return {date: String(r.dimensions && r.dimensions.stat_time_day || '').slice(0, 10), spend: +m.spend || 0, clicks: +m.clicks || 0, donations: +m.complete_payment || 0, value: (+m.total_complete_payment_rate || 0) * (1.3766 / 280), atc: (+m.web_event_add_to_cart || 0) + (+m.initiate_checkout || 0)}; }))});
 dash.loader('li_us_groups', {description: "One row per ad set; the count mixes add to cart, checkout and donation.", fn: (({answer}) => (answer && answer.analytics || []).map((a) => ({campaign_id: String((a.pivotValues || [''])[0]).split(':').pop(),
   spend: +a.costInLocalCurrency || 0, clicks: a.clicks || 0, impressions: a.impressions || 0,
   conversions_mixed: a.externalWebsiteConversions || 0, conversions_view: a.externalWebsitePostViewConversions || 0, value: +a.conversionValueInLocalCurrency || 0})))});
