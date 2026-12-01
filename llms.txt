@@ -53,6 +53,9 @@ Twelve "best software, according to Reddit" rankings, built from 6,018 Reddit co
 - [Analytics](https://skipthenoisemedia.com/reddit-rankings/product-analytics): 526 comments, PostHog leads
 - [HR software](https://skipthenoisemedia.com/reddit-rankings/hr-software): 433 comments, Gusto leads
 - [Monitoring and observability](https://skipthenoisemedia.com/reddit-rankings/observability): 288 comments, Zabbix leads
+- [CRM](https://skipthenoisemedia.com/reddit-rankings/crm): 538 comments, HubSpot leads
+- [Zapier alternatives and workflow automation](https://skipthenoisemedia.com/reddit-rankings/workflow-automation): 587 comments, n8n leads
+- [Email marketing software](https://skipthenoisemedia.com/reddit-rankings/email-marketing): 464 comments, Mailchimp leads
 
 ## Company
 
