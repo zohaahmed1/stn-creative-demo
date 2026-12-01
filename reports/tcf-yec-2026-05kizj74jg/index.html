@@ -1424,7 +1424,7 @@ dash.calc('budget_total', {
   function vDailyAll() {
     const m = new Map(); let st = 'loading';
     vGeos().forEach((k) => { const s = dash.data('daily_' + k); if (s.status === 'error' && st !== 'ok') st = 'error'; if (s.status !== 'ok') return; st = 'ok';
-      (s.data || []).forEach((r) => { const o = m.get(r.date) || {date: r.date, spend_usd: 0, donations: 0, value_usd: 0}; o.spend_usd += r.spend_usd || 0; o.donations += r.donations || 0; o.value_usd += r.value_usd || 0; m.set(r.date, o); }); });
+      (s.data || []).forEach((r) => { const o = m.get(r.date) || {date: r.date, spend_usd: 0, donations: 0, value_usd: 0, by_platform: {}, by_geo: {}}; o.by_geo[k.toUpperCase()] = (o.by_geo[k.toUpperCase()] || 0) + (r.donations || 0); o.spend_usd += r.spend_usd || 0; o.donations += r.donations || 0; o.value_usd += r.value_usd || 0; Object.entries(r.by_platform || {}).forEach(([p, v]) => { const q = o.by_platform[p] || (o.by_platform[p] = {spend_usd: 0, donations: 0}); q.spend_usd += v.spend_usd || 0; q.donations += v.donations || 0; }); m.set(r.date, o); }); });
     return {status: st, data: [...m.values()].sort((a, b) => a.date < b.date ? -1 : 1)};
   }
   function dailyChart(el, s, label) {
@@ -1460,7 +1460,7 @@ dash.calc('budget_total', {
     svg.append('g').selectAll('circle').data(past.filter((d) => d.donations > 0)).join('circle').attr('cx', (d) => x(d.date) + x.bandwidth() / 2).attr('cy', (d) => y2(d.donations)).attr('r', 3.5).style('fill', 'var(--tcf-gold)').style('stroke', '#fff').style('stroke-width', 1.5);
     const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.appendChild(tip);
     svg.append('g').selectAll('rect').data(past).join('rect').attr('x', (d) => x(d.date)).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent')
-      .on('pointerenter pointermove', (ev, d) => { tip.hidden = false; tip.textContent = d3.utcFormat('%b %-d')(new Date(d.date + 'T00:00:00Z')) + ' · ' + usd(d.spend_usd) + ' spent · ' + d.donations + ' donations';
+      .on('pointerenter pointermove', (ev, d) => { tip.hidden = false; tip.textContent = d3.utcFormat('%b %-d')(new Date(d.date + 'T00:00:00Z')) + ' · ' + usd(d.spend_usd) + ' spent · ' + d.donations + ' donations' + (d.donations > 0 && d.by_platform ? ' · by platform: ' + Object.entries(d.by_platform).filter(([p, v]) => v.donations > 0).map(([p, v]) => p + ' ' + v.donations).join(', ') + (d.by_geo ? ' · by country: ' + Object.entries(d.by_geo).filter(([g, n]) => n > 0).map(([g, n]) => g + ' ' + n).join(', ') : '') : '');
         const r = el.getBoundingClientRect(); const px = ev.clientX - r.left; tip.style.left = Math.max(4, Math.min(px + 10, r.width - tip.offsetWidth - 4)) + 'px'; tip.style.top = '4px'; })
       .on('pointerleave', () => { tip.hidden = true; });
   }
