@@ -666,7 +666,7 @@ dash.calc('summary', {
         value_usd, cost_per_donation_usd: r.donations ? spend_usd / r.donations : null, roas: spend_usd ? value_usd / spend_usd : null};
     }).filter(Boolean).concat((() => {
       // X isn't connected: estimated spend = daily budget (USD) x days live. Donations as reported by hand from X Ads Manager (CA: 2 as of Nov 13).
-      const X_DAILY = {US: {usd: 20, start: '2026-11-12'}, CA: {segs: [{start: '2026-11-07', end: '2026-11-20', usd: 192 / 14 / 1.3766}, {start: '2026-11-21', end: '2026-11-26', usd: 182 / 6 / 1.3766}, {start: '2026-11-27', end: '2026-11-27', usd: 27 / 1.3766}, {start: '2026-11-28', usd: 54 / 1.3766}], donations: 5, value_usd: 10511.60 / 1.3766}, PK: {segs: [{start: '2026-11-07', end: '2026-11-29', usd: 237 / 23}, {start: '2026-11-30', usd: 15}], value_usd: 313.15}};
+      const X_DAILY = {US: {usd: 20, start: '2026-11-12'}, CA: {segs: [{start: '2026-11-07', end: '2026-11-20', usd: 192 / 14 / 1.3766}, {start: '2026-11-21', end: '2026-11-26', usd: 182 / 6 / 1.3766}, {start: '2026-11-27', end: '2026-11-27', usd: 27 / 1.3766}, {start: '2026-11-28', usd: 54 / 1.3766}], donations: 5, value_usd: 10511.60 / 1.3766}, PK: {segs: [{start: '2026-11-07', end: '2026-11-29', usd: 237 / 23}, {start: '2026-11-30', end: '2026-11-30', usd: 15}, {start: '2026-12-01', end: '2026-12-01', usd: 21.51}, {start: '2026-12-02', usd: 15}], value_usd: 5330.53}};
       const end = Date.parse((dash.params().end || '2026-11-01') + 'T00:00:00Z');
       return Object.entries(X_DAILY).map(([country, x]) => {
         const xs = x.segs ? x.segs.reduce((a, g) => { const s0 = Date.parse(g.start + 'T00:00:00Z'), e0 = g.end ? Math.min(end, Date.parse(g.end + 'T00:00:00Z')) : end; return a + g.usd * Math.max(0, Math.round((e0 - s0) / 864e5) + 1); }, 0)
@@ -1223,7 +1223,7 @@ dash.calc('budget', {
       ['US','TikTok',4250],['CA','TikTok',2250],['UK','TikTok',2000],['PK','TikTok',1250]];
     const end = Date.parse((dash.params().end || '2026-11-01') + 'T00:00:00Z');
     // X isn't connected: estimate its spend from the daily budget since launch (USD/day)
-    const X_DAILY = {US: {usd: 20, start: '2026-11-12'}, CA: {segs: [{start: '2026-11-07', end: '2026-11-20', usd: 192 / 14 / 1.3766}, {start: '2026-11-21', end: '2026-11-26', usd: 182 / 6 / 1.3766}, {start: '2026-11-27', end: '2026-11-27', usd: 27 / 1.3766}, {start: '2026-11-28', usd: 54 / 1.3766}], donations: 5, value_usd: 10511.60 / 1.3766}, PK: {segs: [{start: '2026-11-07', end: '2026-11-29', usd: 237 / 23}, {start: '2026-11-30', usd: 15}], value_usd: 313.15}};
+    const X_DAILY = {US: {usd: 20, start: '2026-11-12'}, CA: {segs: [{start: '2026-11-07', end: '2026-11-20', usd: 192 / 14 / 1.3766}, {start: '2026-11-21', end: '2026-11-26', usd: 182 / 6 / 1.3766}, {start: '2026-11-27', end: '2026-11-27', usd: 27 / 1.3766}, {start: '2026-11-28', usd: 54 / 1.3766}], donations: 5, value_usd: 10511.60 / 1.3766}, PK: {segs: [{start: '2026-11-07', end: '2026-11-29', usd: 237 / 23}, {start: '2026-11-30', end: '2026-11-30', usd: 15}, {start: '2026-12-01', end: '2026-12-01', usd: 21.51}, {start: '2026-12-02', usd: 15}], value_usd: 5330.53}};
     const gone = Math.min(DAYS, Math.max(1, Math.round((end - START) / 864e5) + 1));
     return PLAN.map(([country, platform, test]) => {
       const s = summary.find((r) => r.country === country && r.platform === platform && !r.estimated);
