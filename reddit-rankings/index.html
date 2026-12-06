@@ -492,6 +492,7 @@
 .vc .vc-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .article-body .vc .vc-msg{font-size:14px;margin:12px 0 0;min-height:1em}
 .article-body .vc .vc-msg.ok{color:#0a7a3e;font-weight:700}.article-body .vc .vc-msg.err{color:#b42318}
+.article-body .vc-jump,.vc-jump{font-size:16px;margin:14px 0 0;color:#303030}.vc-jump a{color:#5500DD;font-weight:700;text-decoration:none}.vc-jump a:hover{text-decoration:underline}
 @media(max-width:640px){.vc{padding:24px 20px}.article-body .vc .vc-h{font-size:24px}.vc button{width:100%}}
 </style><!-- /vendor-cta-css -->
 </head>
@@ -733,6 +734,21 @@
         </a>
       </div>
     </section>
+    <!-- vendor-cta --><div class="vc" id="get-board">
+      <p class="vc-h">Not on one of these lists?</p>
+      <p>Tell us your category. We'll pull every Reddit thread from the past year where buyers asked what to use, and show you the ones where nobody named you.</p>
+      <form novalidate>
+        <input type="email" name="email" placeholder="Work email" required autocomplete="email" aria-label="Work email">
+
+        <input type="text" name="category" placeholder="What category are you in?" aria-label="Category">
+        <input class="vc-hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">Send me my threads</button>
+      </form>
+      <p class="vc-msg" role="status"></p>
+    </div><!-- /vendor-cta -->
+
+    
+
 
     <h2 id="how">How we build these</h2>
     <p>We pull every Reddit thread from the past 12 months in the subreddits where a category's buyers talk, then keep
@@ -747,18 +763,7 @@
     different words, with no complaints anywhere. Six brands have failed that check so far. Each one is named on its
     category's page, along with what we saw and the fact that we cannot prove what sits behind it.</p>
 
-    <!-- vendor-cta --><div class="vc" id="get-board">
-      <p class="vc-h">Not on one of these lists?</p>
-      <p>Tell us your category. We'll pull every Reddit thread from the past year where buyers asked what to use, and show you the ones where nobody named you.</p>
-      <form novalidate>
-        <input type="email" name="email" placeholder="Work email" required autocomplete="email" aria-label="Work email">
-        <input type="text" name="site" placeholder="Company website" required aria-label="Company website">
-        <input type="text" name="category" placeholder="What category are you in?" aria-label="Category" style="flex-basis:100%">
-        <input class="vc-hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit">Send me my threads</button>
-      </form>
-      <p class="vc-msg" role="status"></p>
-    </div><!-- /vendor-cta -->
+    
   </div>
 </article>
 

@@ -502,6 +502,7 @@
 .vc .vc-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .article-body .vc .vc-msg{font-size:14px;margin:12px 0 0;min-height:1em}
 .article-body .vc .vc-msg.ok{color:#0a7a3e;font-weight:700}.article-body .vc .vc-msg.err{color:#b42318}
+.article-body .vc-jump,.vc-jump{font-size:16px;margin:14px 0 0;color:#303030}.vc-jump a{color:#5500DD;font-weight:700;text-decoration:none}.vc-jump a:hover{text-decoration:underline}
 @media(max-width:640px){.vc{padding:24px 20px}.article-body .vc .vc-h{font-size:24px}.vc button{width:100%}}
 </style><!-- /vendor-cta-css -->
 </head>
@@ -625,6 +626,8 @@
   <p class="rk-kicker"><a href="#the-ranking">Reddit Rankings</a> &nbsp;•&nbsp; Monitoring and observability</p>
   <h1 class="rk-h1">Monitoring tools <em>Reddit actually recommends</em></h1>
   <p class="rk-sub">We read every reply in 30 threads where sysadmins and engineers asked what to use for monitoring, observability and logs, then counted who recommended what.</p>
+  <!-- vc-jump --><p class="vc-jump">Sell a monitoring or observability tool? <a href="#get-board">See where you're missing &rarr;</a></p><!-- /vc-jump -->
+  
   <figure class="rk-panel">
     <figcaption>How many of the 238 commenters recommended each tool</figcaption>
     <div class="rk-chart"><a class="ch-row" href="#zabbix">
@@ -704,11 +707,11 @@
     </table></div>
     <p class="rnote">"Recommend" and "Complain" count different people, not comments. With 238 commenters, a gap of two or three votes means nothing. Also named, with too few opinions to rank: Honeycomb, Coralogix, OpenObserve, LogicMonitor and Sentry, each with one or two opinions in our sample.</p>
     <!-- vendor-cta --><div class="vc" id="get-board">
-      <p class="vc-h">Sell a monitoring or observability tool?</p>
-      <p>See every Reddit thread from the past year where buyers asked what to use and didn't name you. We'll email you the list, with the tools that got recommended instead.</p>
+      <p class="vc-h">Buyers asked Reddit what to use in 30 threads. Were you named?</p>
+      <p>Sell a monitoring or observability tool? We'll email you every thread from the past year where buyers asked what to use and didn't name you, with the tools that got recommended instead.</p>
       <form novalidate>
         <input type="email" name="email" placeholder="Work email" required autocomplete="email" aria-label="Work email">
-        <input type="text" name="site" placeholder="Company website" required aria-label="Company website">
+
         <input class="vc-hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit">Send me my threads</button>
       </form>
