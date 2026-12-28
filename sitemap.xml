@@ -576,4 +576,10 @@
     <loc>https://skipthenoisemedia.com/creative-audit-saas</loc>
     <lastmod>2026-12-06</lastmod>
   </url>
+  <url>
+    <loc>https://skipthenoisemedia.com/blog/paid-social-attribution-b2b-saas</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

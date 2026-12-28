@@ -35,6 +35,7 @@ Key facts:
 
 - [AI UGC ads](https://skipthenoisemedia.com/blog/ai-ugc-ads): how to scale UGC video creative with AI
 - [UGC ad agency](https://skipthenoisemedia.com/blog/ugc-ad-agency): what a UGC ad agency does and costs
+- [Paid social attribution for B2B SaaS](https://skipthenoisemedia.com/blog/paid-social-attribution-b2b-saas): following a LinkedIn or Reddit click through the CRM to a closed deal, written with GTM Engineering
 
 ## Reddit rankings
 

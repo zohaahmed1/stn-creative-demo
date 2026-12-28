@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#5500DD">
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-M4JR5P3B');</script>
+  <!-- End Google Tag Manager -->
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","tkmbhjjy2n");</script>
+  <!-- End Microsoft Clarity -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paid Social Attribution for B2B SaaS: Click to Closed Deal | Skip the Noise Media</title>
+  <meta name="description" content="Set up paid social attribution that follows a LinkedIn or Reddit click to a closed deal: the fields, conversion events and reports to use. See the full stack.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://skipthenoisemedia.com/blog/paid-social-attribution-b2b-saas">
+  <meta property="og:title" content="Paid Social Attribution for B2B SaaS: Click to Closed Deal">
+  <meta property="og:description" content="Set up paid social attribution that follows a LinkedIn or Reddit click to a closed deal: the fields, conversion events and reports to use. See the full stack.">
+  <meta property="og:image" content="https://skipthenoisemedia.com/assets/blog/paid-social-attribution-b2b-saas.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Paid Social Attribution for B2B SaaS: Click to Closed Deal">
+  <meta name="twitter:description" content="Set up paid social attribution that follows a LinkedIn or Reddit click to a closed deal: the fields, conversion events and reports to use. See the full stack.">
+  <meta name="twitter:image" content="https://skipthenoisemedia.com/assets/blog/paid-social-attribution-b2b-saas.jpg">
+  <link rel="canonical" href="https://skipthenoisemedia.com/blog/paid-social-attribution-b2b-saas">
+
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preload" href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet"></noscript>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700;1,800&display=swap" as="style" onload="this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700;1,800&display=swap" rel="stylesheet"></noscript>
+
+  <link rel="stylesheet" href="/assets/nav.css?v=20260925">
+
+  <link rel="stylesheet" href="../assets/main.css">
+  <style>
+    /* ── Blog nav overrides: sticky white nav ── */
+    .nav { position: sticky !important; top: 0 !important; left: 0 !important; right: 0 !important; background: rgba(255,255,255,0.97) !important; border-radius: 0 !important; border-bottom: 1px solid rgba(0,0,0,0.08) !important; }
+    .nav.scrolled { position: sticky !important; top: 0 !important; left: 0 !important; right: 0 !important; border-radius: 0 !important; box-shadow: 0 2px 12px rgba(0,0,0,0.07) !important; background: rgba(255,255,255,0.97) !important; }
+    .nav-logo .logo-skip { color: #191923; }
+    .nav-logo .logo-noise { background: linear-gradient(90deg, #5500dd, #cc0000); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --purple: #5500DD;
+      --reddit-orange: #FF4500;
+      --dark: #0d0d0d;
+      --gray-500: #6b7280;
+      --gray-200: #e5e7eb;
+      --gray-100: #f3f4f6;
+    }
+    body { font-family: 'Satoshi', system-ui, -apple-system, sans-serif; color: var(--dark); background: #fff; -webkit-font-smoothing: antialiased; }
+
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--gray-200); padding: 0 24px; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-size: 20px; font-weight: 400; color: var(--dark); text-decoration: none; letter-spacing: -0.02em; }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: var(--gray-500); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--dark); }
+    .nav-cta { background: var(--purple); color: #fff !important; padding: 8px 18px; border-radius: 100px; font-weight: 700 !important; font-size: 13px !important; }
+    .nav-cta:hover { opacity: 0.88; }
+
+    .article-hero { background: #0a0520; padding: 72px 24px 64px; }
+    .article-hero-inner { max-width: 760px; margin: 0 auto; }
+    .article-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,69,0,0.15); border: 1px solid rgba(255,69,0,0.35); border-radius: 100px; padding: 4px 14px; font-size: 12px; font-weight: 700; color: #FF6B35; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 20px; }
+    .article-hero h1 { font-size: clamp(28px, 4vw, 46px); font-weight: 900; color: #fff; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 20px; }
+    .article-hero h1 em { font-family: 'Playfair Display', Georgia, serif; font-style: italic; }
+    .article-meta { display: flex; align-items: center; gap: 16px; font-size: 14px; color: #666C75; flex-wrap: wrap; }
+
+    .article-body { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
+    .article-body p { font-size: 17px; line-height: 1.75; color: #1a1a1a; margin-bottom: 24px; }
+    .article-body h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 900; letter-spacing: -0.025em; color: var(--dark); margin: 52px 0 16px; line-height: 1.2; }
+    .article-body h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: var(--dark); margin: 36px 0 12px; }
+    .article-body ul { margin: 0 0 24px 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .article-body ul li { font-size: 17px; line-height: 1.6; color: #1a1a1a; padding-left: 24px; position: relative; }
+    .article-body ul li::before { content: ''; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--purple); }
+    .article-body a { color: var(--purple); text-decoration: underline; }
+    .article-body a:hover { opacity: 0.8; }
+
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 32px 0; }
+    .stat-box { background: var(--gray-100); border-radius: 16px; padding: 24px 20px; text-align: center; }
+    .stat-box .num { font-size: 32px; font-weight: 900; letter-spacing: -0.04em; color: var(--purple); display: block; margin-bottom: 4px; }
+    .stat-box .label { font-size: 13px; font-weight: 600; color: var(--gray-500); }
+
+    .pull-quote { border-left: 4px solid var(--reddit-orange); padding: 16px 24px; margin: 32px 0; background: #fff8f5; border-radius: 0 12px 12px 0; }
+    .pull-quote p { font-size: 18px !important; font-weight: 600; color: #1a1a1a; margin: 0 !important; line-height: 1.5; }
+
+    /* Benchmark table */
+    .benchmark-table { width: 100%; border-collapse: collapse; margin: 32px 0; border-radius: 12px; overflow: hidden; }
+    .benchmark-table th { background: #0a0520; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; padding: 14px 18px; text-align: left; }
+    .benchmark-table td { padding: 14px 18px; font-size: 15px; color: #1a1a1a; border-bottom: 1px solid var(--gray-200); }
+    .benchmark-table tr:last-child td { border-bottom: none; }
+    .benchmark-table tr:nth-child(even) td { background: #fafafa; }
+    .benchmark-table .highlight { color: var(--purple); font-weight: 700; }
+
+    .table-note { font-size: 13px; color: var(--gray-500); margin: -16px 0 28px; line-height: 1.55; }
+
+    .case-card { background: #0a0520; border-radius: 20px; padding: 32px; margin: 32px 0; color: #fff; }
+    .case-card .case-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 8px; }
+    .case-card .case-title { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 20px; letter-spacing: -0.02em; }
+    .case-card .case-stats { display: flex; gap: 24px; flex-wrap: wrap; }
+    .case-card .case-stat .case-num { font-size: 28px; font-weight: 900; letter-spacing: -0.04em; color: #FF6B35; }
+    .case-card .case-stat .case-desc { font-size: 13px; color: rgba(255,255,255,0.55); margin-top: 2px; }
+    .case-card a { color: #FF9B6B; }
+
+    .playbook-cta { background: var(--reddit-orange); border-radius: 20px; padding: 40px 36px; margin: 48px 0; text-align: center; }
+    .playbook-cta h3 { font-size: 24px; font-weight: 900; color: #fff; letter-spacing: -0.02em; margin: 0 0 10px !important; }
+    .playbook-cta p { font-size: 15px; color: rgba(255,255,255,0.8); margin: 0 0 24px !important; }
+    .playbook-cta a { display: inline-block; background: #fff; color: var(--reddit-orange) !important; font-weight: 800; font-size: 14px; padding: 12px 28px; border-radius: 100px; text-decoration: none !important; transition: opacity 0.2s; }
+    .playbook-cta a:hover { opacity: 0.9; }
+
+    .faq-block { margin: 48px 0 0; }
+    .faq-q { border-top: 1px solid var(--gray-200); padding: 20px 0 0; margin-top: 20px; }
+    .faq-q h3 { margin: 0 0 8px; }
+    .faq-q p { margin: 0 !important; }
+
+    footer { background: #0d0d14; padding: 40px 24px; text-align: center; }
+    footer p { font-size: 14px; color: rgba(255,255,255,0.35); margin-bottom: 8px; }
+    footer a { color: rgba(255,255,255,0.35); text-decoration: none; }
+    footer a:hover { color: rgba(255,255,255,0.7); }
+
+    @media (max-width: 600px) {
+      .stat-row { grid-template-columns: 1fr; }
+      .case-card .case-stats { gap: 16px; }
+      .benchmark-table { font-size: 13px; }
+      .benchmark-table th, .benchmark-table td { padding: 10px 12px; }
+    }
+    .cal-modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 999; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; }
+    .cal-modal.open { display: flex; }
+    .cal-modal-content { background: white; border-radius: 12px; width: 90%; max-width: 600px; max-height: 90vh; overflow: auto; position: relative; }
+    .cal-modal-close { position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 24px; cursor: pointer; z-index: 1000; }
+      /* nav: match homepage (full-width bar + 20px logo) */
+    nav.nav { display: block; height: auto; padding: 0; }
+    .nav-logo { font-size: 20px; }
+    .nav .nav-inner { max-width: 1400px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+      /* Process-style light hero */
+    .article-hero { position: relative; overflow: hidden; background: #ffffff; }
+    .article-hero::before { content:''; position:absolute; top:-60px; left:50%; transform:translateX(-50%); width:1200px; height:560px; background: radial-gradient(ellipse 520px 360px at 28% 45%, rgba(85,0,221,0.18) 0%, transparent 60%), radial-gradient(ellipse 420px 320px at 72% 58%, rgba(238,0,51,0.13) 0%, transparent 62%); pointer-events:none; z-index:0; }
+    .article-hero-inner { position: relative; z-index: 1; }
+    .article-tag { background: rgba(255,69,0,0.10) !important; border-color: rgba(255,69,0,0.30) !important; color: #c2410c !important; }
+    .article-hero h1 { color: #0a0a0a !important; }
+    .article-hero h1 em { background: linear-gradient(135deg,#7c3aed,#db2777); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .article-meta, .article-meta a, .article-meta span { color: #6b7280 !important; }
+    .article-hero .deck, .article-hero p.deck { color: #4b5563 !important; }
+  
+  /* CSS-only chart: no image request, nothing for LCP to wait on. The €30/€73
+     spread is the most quotable fact on this page and it was buried in prose. */
+  .cx{margin:34px 0 8px;padding:26px 24px 20px;background:#0d0b1a;border-radius:14px;}
+  .cx-h{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.78);
+    margin:0 0 22px;font-weight:700;}
+  .cx-row{display:grid;grid-template-columns:118px 1fr 54px;align-items:center;gap:14px;margin:0 0 13px;}
+  .cx-lab{font-size:13.5px;color:rgba(255,255,255,.82);line-height:1.3;}
+  .cx-track{background:rgba(255,255,255,.09);border-radius:5px;height:26px;overflow:hidden;}
+  .cx-fill{height:100%;border-radius:5px;}
+  .cx-val{font-size:15px;font-weight:800;text-align:right;letter-spacing:-.01em;}
+  .cx-note{font-size:12.5px;color:rgba(255,255,255,.66);margin:16px 0 0;line-height:1.5;
+    padding-top:14px;border-top:1px solid rgba(255,255,255,.1);}
+  @media(max-width:560px){
+    .cx{padding:20px 16px 16px;}
+    .cx-row{grid-template-columns:88px 1fr 46px;gap:10px;}
+    .cx-lab{font-size:12px;}
+    .cx-val{font-size:13.5px;}
+  }
+.bench-table{width:100%;border-collapse:collapse;margin:22px 0 28px;font-size:15px}
+.bench-table th{text-align:left;font-weight:700;padding:10px 12px;border-bottom:2px solid #e4e4e0;font-size:13px;
+  letter-spacing:.04em;text-transform:uppercase;color:#666C75}
+.bench-table td{padding:10px 12px;border-bottom:1px solid #efefec;font-variant-numeric:tabular-nums}
+.bench-table tbody tr:last-child td{border-bottom:0}
+
+    :root { --ink: #131316; --mute: #616161; --rule: #e3e3e3; --g: #1f7a4d; --r: #c0392b; --acc: #5500dd; --lav: #f1ecff; --peach: #ffe7da; }
+    .rk-hero { background: #fff; padding: 128px 24px 0; text-align: center; }
+    .rk-kicker { font-size: 14px; font-weight: 700; color: var(--ink); margin: 0 0 18px; }
+    .rk-kicker a { color: var(--ink); text-decoration: none; }
+    .rk-h1 { font-family: 'Satoshi', system-ui, sans-serif; font-weight: 400; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.06;
+             letter-spacing: -0.03em; margin: 0 auto 18px; max-width: 900px; color: #000; text-wrap: balance; }
+    .rk-h1 em { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 700; letter-spacing: -0.01em;
+             background: linear-gradient(100deg,#7c3aed,#e5484d); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+    .rk-sub { font-size: 19px; line-height: 1.5; color: var(--mute); max-width: 620px; margin: 0 auto 40px; }
+    .rk-panel { max-width: 1192px; margin: 0 auto; background: var(--lav); border-radius: 20px; padding: 48px 64px 52px; text-align: left; }
+    .rk-panel figcaption { font-size: 20px; font-weight: 500; color: #000; letter-spacing: -0.01em; margin-bottom: 22px; }
+    .ch-row { display: grid; grid-template-columns: 290px 1fr 48px; align-items: center; gap: 20px; padding: 11px 0;
+              border-bottom: 1px solid rgba(85,0,221,.12); text-decoration: none; color: #000; }
+    .ch-row:last-child { border-bottom: 0; }
+    .ch-row:hover .ch-name span { text-decoration: underline; }
+    .ch-name { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 500; min-width: 0; }
+    .ch-name span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ch-name img { background: #fff; padding: 3px; border-radius: 6px; }
+    .ch-track { height: 18px; background: rgba(255,255,255,.7); border-radius: 0 4px 4px 0; }
+    .ch-fill { display: block; height: 100%; background: #b9a3f3; border-radius: 0 4px 4px 0; }
+    .ch-fill.ch-first { background: var(--acc); }
+    .ch-num { font-size: 22px; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+
+    .article-body.rk-body { max-width: 1240px; display: grid; grid-template-columns: 210px minmax(0, 1fr) 250px; gap: 56px; align-items: start; padding-top: 64px; }
+    .rk-toc, .rk-side { position: sticky; top: 100px; }
+    .rk-toc .toc-h { font-size: 17px !important; font-weight: 500; color: #000 !important; margin: 0 0 14px !important; }
+    .rk-toc nav { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; height: auto; padding: 0; background: none; position: static; border-left: 1px solid var(--rule); }
+    .article-body .rk-toc a { font-size: 14px; line-height: 1.35; color: #303030; text-decoration: none; display: block; text-align: left; padding: 7px 0 7px 14px; margin-left: -1px; border-left: 2px solid transparent; }
+    .article-body .rk-toc a:hover { color: #000; }
+    .article-body .rk-toc a.on { color: #000; font-weight: 700; border-left-color: #000; }
+    .rk-main { min-width: 0; }
+    .article-body .rk-main p { font-size: 19px; line-height: 1.6; color: #303030; }
+    .article-body .rk-main a { color: #000; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .article-body .rk-main h2 { font-size: clamp(30px, 3.2vw, 40px); font-weight: 400; letter-spacing: -0.025em; line-height: 1.12; color: #000; margin: 72px 0 20px; scroll-margin-top: 96px; }
+    .article-body .rk-main h3 { font-size: 23px; font-weight: 500; letter-spacing: -0.015em; color: #000; margin: 34px 0 12px; }
+    .rk-mby { display: none; }
+    .rk-tablewrap { overflow-x: auto; margin: 8px 0 0; }
+    .rk-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .rk-table th { font-size: 14px; font-weight: 500; color: var(--mute); text-align: left; padding: 0 10px 12px; border-bottom: 1px solid #000; }
+    .rk-table td { padding: 15px 10px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+    .t-n { font-size: 18px; color: var(--mute); width: 28px; }
+    .article-body .t-tool a { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: #000; text-decoration: none; }
+    .t-tool small { display: block; font-size: 14px; color: var(--mute); margin: 3px 0 0 34px; }
+    .t-num { text-align: right; font-size: 18px; font-weight: 500; width: 96px; }
+    th.t-num { text-align: right; }
+    .g { color: var(--g) !important; } .r { color: var(--r) !important; }
+    .tlogo { border-radius: 5px; object-fit: contain; flex-shrink: 0; }
+    .article-body .rk-main p.rnote { font-size: 15px; color: var(--mute); margin-top: 14px; }
+
+    .tsec { scroll-margin-top: 96px; }
+    .ts-card { background: var(--lav); border-radius: 16px; padding: 28px 30px 30px; margin: 6px 0 24px; }
+    .tc-top { display: flex; align-items: center; gap: 14px; }
+    .tc-top img { background: #fff; padding: 6px; border-radius: 10px; }
+    .article-body .rk-main .tc-name { font-size: 22px; font-weight: 700; color: #000; margin: 0; line-height: 1.2; }
+    .article-body .rk-main .tc-best { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 17px; color: #4b4458; margin: 2px 0 0; }
+    .tc-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 26px 0 18px; }
+    .tc-stats b { display: block; font-size: 40px; font-weight: 400; letter-spacing: -0.03em; line-height: 1; color: #000; }
+    .tc-stats span { display: block; font-size: 14px; color: #4b4458; margin-top: 6px; }
+    .sbar { display: flex; height: 8px; background: rgba(255,255,255,.75); border-radius: 4px; overflow: hidden; }
+    .sb-r { background: var(--g); } .sb-n { background: var(--r); }
+    .article-body .rk-main p.ts-line { font-size: 21px; color: #000; line-height: 1.5; }
+    .article-body .pc li { font-size: 18px; line-height: 1.55; color: #303030; padding-left: 26px; }
+    .article-body .pc li::before { width: auto; height: auto; border-radius: 0; background: none; top: 0; font-weight: 700; font-size: 18px; }
+    .article-body .pc.pro li::before { content: "+"; color: var(--g); }
+    .article-body .pc.con li::before { content: "−"; color: var(--r); }
+    .article-body .pc li.none { color: var(--mute); } .article-body .pc li.none::before { content: ""; }
+    .rc-list { display: flex; flex-direction: column; gap: 22px; margin: 6px 0 0; }
+    .article-body blockquote.rc { margin: 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--g); background: none; }
+    .article-body blockquote.rc.neg { border-left-color: var(--r); }
+    .article-body .rk-main .rc p { font-family: 'Playfair Display', Georgia, serif; font-size: 21px; line-height: 1.45; color: #000; margin: 0 0 8px; }
+    .rc .rc-meta { font-size: 14px; color: var(--mute); }
+    .article-body .rc .rc-meta a { font-weight: 700; }
+    .rc.rec .rc-k { color: var(--g); font-weight: 700; } .rc.neg .rc-k { color: var(--r); font-weight: 700; }
+
+    .rk-author { display: flex; align-items: center; gap: 12px; margin-bottom: 36px; }
+    .av { width: 44px; height: 44px; border-radius: 50%; background: var(--lav); color: var(--acc); font-weight: 700; font-size: 15px; display: grid; place-items: center; flex-shrink: 0; }
+    .rk-author .an { font-size: 15px !important; font-weight: 700; color: #000; margin: 0 !important; }
+    .article-body .rk-author .an a { color: #000; text-decoration: none; }
+    .rk-author .ad { font-size: 13px !important; color: var(--mute) !important; margin: 2px 0 0 !important; }
+    .rk-cta { background: var(--peach); border-radius: 16px; padding: 26px 24px 26px; }
+    .article-body .rk-cta .cta-h { font-size: 26px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; color: #000; margin: 0 0 10px; }
+    .article-body .rk-cta p { font-size: 15px; line-height: 1.5; color: #303030; margin: 0 0 20px; }
+    .article-body .rk-cta a { display: inline-block; background: #000; color: #fff !important; font-weight: 700; font-size: 15px; padding: 12px 20px; border-radius: 10px; text-decoration: none !important; }
+    .article-body .rk-cta a:hover { background: #303030; }
+    .rk-cta-inline { margin: 48px 0 0; padding: 36px 36px; }
+    .article-body .rk-cta-inline .cta-h { font-size: 32px; }
+    .article-body .rk-cta-inline p { font-size: 18px; max-width: 520px; }
+    .faq-q { border-top: 1px solid var(--rule); padding: 22px 0 0; margin-top: 22px; }
+    .article-body .rk-main .faq-q h3 { margin: 0 0 8px; font-size: 21px; }
+
+    @media (max-width: 1150px) {
+      .article-body.rk-body { grid-template-columns: 200px minmax(0, 1fr); gap: 48px; }
+      .rk-side { display: none; }
+      .rk-mby { display: block; }
+      .article-body .rk-main p.rk-mby { font-size: 15px; color: var(--mute); }
+    }
+    @media (max-width: 860px) {
+      .article-body.rk-body { display: block; max-width: 720px; padding-top: 40px; }
+      .rk-toc { display: none; }
+      .rk-panel { padding: 28px 22px 30px; border-radius: 16px; }
+      .rk-panel figcaption { font-size: 17px; }
+      .ch-row { grid-template-columns: 150px 1fr 34px; gap: 12px; }
+      .ch-name { font-size: 15px; gap: 8px; }
+      .ch-name img { width: 20px; height: 20px; padding: 2px; }
+      .ch-num { font-size: 18px; }
+    }
+    @media (max-width: 600px) {
+      .rk-hero { padding-top: 104px; }
+      .rk-sub { font-size: 17px; }
+      .rk-table th.t-th, .rk-table td.t-th { display: none; }
+      .t-num { width: auto; font-size: 16px; }
+      .rk-table th, .rk-table td { padding-left: 5px; padding-right: 5px; }
+      .t-tool small { margin-left: 0; }
+      .ch-row { grid-template-columns: 1fr 34px; }
+      .ch-track { grid-column: 1 / -1; grid-row: 2; height: 12px; }
+      .ts-card { padding: 22px 20px; }
+      .tc-stats b { font-size: 32px; }
+      .article-body .rk-main p { font-size: 17px; }
+      .article-body .rk-main .rc p { font-size: 19px; }
+      .rk-cta-inline { padding: 26px 22px; }
+    }
+
+    /* more-rankings */
+    .rki-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    /* the card is a link inside .rk-main, so it inherits the article's bold links and 19px paragraphs;
+       these selectors are scoped to .article-body .rk-main to outrank both */
+    .article-body .rk-main a.rki-card { display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: 16px;
+                padding: 22px 24px 18px; text-decoration: none; color: inherit; font-weight: 400; background: #fff;
+                transition: border-color .15s; }
+    .article-body .rk-main a.rki-card:hover { border-color: var(--ink); }
+    .article-body .rk-main a.rki-card:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+    .article-body .rk-main .rki-card p { font-weight: 400; }
+    .article-body .rk-main .rki-card .rki-h { display: flex; justify-content: space-between; gap: 12px; font-size: 21px;
+                font-weight: 500; letter-spacing: -0.01em; line-height: 1.25; color: #000; margin: 0 0 6px; }
+    .rki-go { color: var(--mute); transition: transform .15s, color .15s; }
+    .rki-card:hover .rki-go { color: var(--ink); transform: translateX(3px); }
+    .article-body .rk-main .rki-card .rki-lead { font-size: 15px; line-height: 1.45; color: var(--mute); margin: 0 0 14px; }
+    .article-body .rk-main .rki-card .rki-lead b { font-weight: 700; color: var(--ink); }
+    .article-body .rk-main .rki-card .rki-b { font-size: 15px; line-height: 1.55; color: #303030; margin: 0 0 18px; flex: 1; }
+    .article-body .rk-main .rki-card .rki-m { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; line-height: 1.5;
+                color: var(--mute); margin: 0; padding-top: 12px; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+    @media (prefers-reduced-motion: reduce) { .rki-go { transition: none; } }
+    @media (max-width: 760px) { .rki-grid { grid-template-columns: 1fr; } }
+    .article-body .rk-main p.rki-all { font-size: 15px; margin: 18px 0 0; }
+    .article-body .rk-main .rki-more .rki-card .rki-h { font-size: 18px; }
+    .article-body .rk-main .rki-more a.rki-card { padding: 20px 20px 16px; }
+    /* /more-rankings */
+</style>
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1906222660310524');
+    fbq('track', 'PageView');
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.cta-booking-btn').forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({event: 'lead', cta_text: this.textContent.trim().slice(0,50), cta_page: 'blog-reddit-ads-benchmarks'});
+          fbq('track', 'Lead');
+          document.getElementById('cal-modal').classList.add('open');
+        });
+      });
+    });
+  </script>
+  <!-- End Meta Pixel Code -->
+<!-- vendor-cta-css --><style>
+.vc{background:#F3EEFF;border:1px solid #DCCFFF;border-radius:16px;padding:30px 30px 26px;margin:36px 0 8px;scroll-margin-top:90px}
+.article-body .vc .vc-h{font-size:28px;font-weight:400;letter-spacing:-0.02em;line-height:1.15;color:#000;margin:0 0 10px}
+.article-body .vc p{font-size:16px;line-height:1.55;color:#303030;margin:0 0 18px;max-width:560px}
+.vc form{display:flex;flex-wrap:wrap;gap:10px}
+.vc input{flex:1 1 200px;min-width:0;font:inherit;font-size:15px;padding:12px 14px;border:1px solid #C9BDF0;border-radius:10px;background:#fff;color:#000}
+.vc input:focus{outline:2px solid #5500DD;outline-offset:1px}
+.vc button{font:inherit;font-weight:700;font-size:15px;background:#5500DD;color:#fff;border:0;border-radius:10px;padding:12px 20px;cursor:pointer}
+.vc button:hover{background:#4400b3}.vc button[disabled]{opacity:.6;cursor:default}
+.vc .vc-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.article-body .vc .vc-msg{font-size:14px;margin:12px 0 0;min-height:1em}
+.article-body .vc .vc-msg.ok{color:#0a7a3e;font-weight:700}.article-body .vc .vc-msg.err{color:#b42318}
+.article-body .vc-jump,.vc-jump{font-size:16px;margin:14px 0 0;color:#303030}.vc-jump a{color:#5500DD;font-weight:700;text-decoration:none}.vc-jump a:hover{text-decoration:underline}
+@media(max-width:640px){.vc{padding:24px 20px}.article-body .vc .vc-h{font-size:24px}.vc button{width:100%}}
+</style><!-- /vendor-cta-css -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Paid Social Attribution for B2B SaaS: Click to Closed Deal", "description": "Set up paid social attribution that follows a LinkedIn or Reddit click to a closed deal: the fields, conversion events and reports to use. See the full stack.", "author": [{"@type": "Person", "name": "Jorge Macías", "url": "https://gtm-engineering.io"}, {"@type": "Organization", "name": "Skip the Noise Media", "url": "https://skipthenoisemedia.com"}], "publisher": {"@type": "Organization", "name": "Skip the Noise Media", "url": "https://skipthenoisemedia.com", "logo": {"@type": "ImageObject", "url": "https://skipthenoisemedia.com/assets/og-image.png"}}, "url": "https://skipthenoisemedia.com/blog/paid-social-attribution-b2b-saas", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "image": {"@type": "ImageObject", "url": "https://skipthenoisemedia.com/assets/blog/paid-social-attribution-b2b-saas.jpg", "width": 1600, "height": 840}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://skipthenoisemedia.com/blog/paid-social-attribution-b2b-saas"}, "keywords": "paid social attribution, linkedin ads attribution, reddit ads attribution, crm attribution, closed-loop attribution"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://skipthenoisemedia.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://skipthenoisemedia.com/blog"}, {"@type": "ListItem", "position": 3, "name": "Paid Social Attribution for B2B SaaS: Click to Closed Deal", "item": "https://skipthenoisemedia.com/blog/paid-social-attribution-b2b-saas"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is paid social attribution?", "acceptedAnswer": {"@type": "Answer", "text": "Paid social attribution is the process of linking ads on networks such as LinkedIn and Reddit to the leads, deals and revenue that follow. In B2B SaaS that work happens in the CRM, because the sale closes there, often months after the click."}}, {"@type": "Question", "name": "Why do LinkedIn and my CRM show different numbers?", "acceptedAnswer": {"@type": "Answer", "text": "LinkedIn and your CRM show different numbers because they count different things. LinkedIn can credit a conversion to someone who only viewed an ad, while a CRM records known contacts and tracked visits. Compare trends in each one and set budgets from the CRM."}}, {"@type": "Question", "name": "Can I set up paid social attribution without an attribution tool?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, you can set up paid social attribution with hidden form fields, locked first touch fields and required deal contacts in HubSpot or Salesforce. Some built-in reports depend on your plan. In HubSpot, for example, deal create attribution needs Marketing Hub Enterprise."}}, {"@type": "Question", "name": "How long should I wait before judging a paid social campaign?", "acceptedAnswer": {"@type": "Answer", "text": "Wait about 90 days before judging a paid social campaign on pipeline, and longer if your sales cycle is longer. Cost per lead and tracking errors are visible in the first weeks, so fix those early."}}, {"@type": "Question", "name": "Should B2B SaaS companies count view-through conversions?", "acceptedAnswer": {"@type": "Answer", "text": "B2B SaaS companies should leave view-through conversions out of budget decisions. Skip the Noise recommends turning them off for Reddit, because the network can take credit for anyone who saw an ad and later converted through another channel. Track them in a separate report if you want a sense of reach."}}, {"@type": "Question", "name": "What is the difference between UTM parameters and a click ID?", "acceptedAnswer": {"@type": "Answer", "text": "UTM parameters describe the campaign, while a click ID identifies one specific click. You write the UTM values yourself, and they feed your own reports. The ad network creates the click ID and uses it to match a later conversion to the person who clicked. B2B teams need both."}}]}</script>
+  <style>
+    .gp-hero-img { max-width: 1192px; margin: 0 auto; border-radius: 20px; overflow: hidden; }
+    .gp-hero-img img { display: block; width: 100%; height: auto; }
+    .gp-fig { margin: 28px 0; }
+    .gp-fig img { display: block; width: 100%; height: auto; border-radius: 14px; }
+    .gp-tldr { background: var(--lav); border-radius: 16px; padding: 22px 26px; margin: 28px 0; }
+    .gp-tldr-h { font-weight: 700; margin: 0 0 6px !important; }
+    .gp-tldr ul { margin: 0; }
+    .gp-bio { border-top: 1px solid var(--rule); margin-top: 36px; padding-top: 22px; }
+  </style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M4JR5P3B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<!-- Nav -->
+<nav class="nav" id="main-nav">
+  <div class="container nav-inner">
+    <a href="/" class="nav-logo">
+      <span class="logo-skip">Skip the</span><span class="logo-noise">Noise</span>
+    </a>
+    <div class="nav-links">
+      <div class="nav-dropdown align-left">
+        <button class="nav-link nav-dropdown-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+          Services
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="margin-left:3px;transition:transform 0.2s;"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="nav-dropdown-menu" role="menu">
+          <div class="nav-mega-col">
+            <div class="nav-mega-label">What we do</div>
+            <a href="/services" class="nav-dropdown-item is-primary" role="menuitem">All services</a>
+            <a href="/reddit-ads-agency" class="nav-dropdown-item" role="menuitem">Reddit Ads</a>
+            <a href="/reddit-organic-marketing" class="nav-dropdown-item" role="menuitem">Reddit Organic</a>
+            <a href="/google-ads-agency" class="nav-dropdown-item" role="menuitem">Paid Search</a>
+            <a href="/ai-creative-production" class="nav-dropdown-item" role="menuitem">AI Creative Production</a>
+            <div class="nav-mega-label is-spaced">By audience</div>
+            <a href="/saas-ads-agency" class="nav-dropdown-item" role="menuitem">SaaS Ads Agency</a>
+            <a href="/b2c-saas-ads" class="nav-dropdown-item" role="menuitem">B2C SaaS Ads</a>
+            <a href="/ecomm-ads-agency" class="nav-dropdown-item" role="menuitem">eComm &amp; DTC Ads</a>
+          </div>
+          <div class="nav-mega-divider"></div>
+          <div class="nav-mega-col">
+            <div class="nav-mega-label">Paid social channels</div>
+            <a href="/meta-ads-agency" class="nav-dropdown-item" role="menuitem">Meta Ads</a>
+            <a href="/tiktok-ads-agency" class="nav-dropdown-item" role="menuitem">TikTok Ads</a>
+            <a href="/linkedin-ads-agency" class="nav-dropdown-item" role="menuitem">LinkedIn Ads</a>
+            <a href="/pinterest-ads-agency" class="nav-dropdown-item" role="menuitem">Pinterest Ads</a>
+            <a href="/snapchat-ads-agency" class="nav-dropdown-item" role="menuitem">Snapchat Ads</a>
+            <a href="/services" class="nav-dropdown-all" role="menuitem">See how we work &rarr;</a>
+          </div>
+        </div>
+      </div>
+      <a href="/process" class="nav-link">Process</a>
+      <a href="/gallery" class="nav-link">Creative</a>
+      <a href="/case-studies" class="nav-link">Case Studies</a>
+      <div class="nav-dropdown">
+        <button class="nav-link nav-dropdown-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+          Resources
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="margin-left:3px;transition:transform 0.2s;"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="nav-dropdown-menu" role="menu">
+          <div class="nav-mega-col">
+            <div class="nav-mega-label">Reddit Ads</div>
+            <a href="/blog/reddit-ads-b2b-saas" class="nav-dropdown-item" role="menuitem">Reddit Ads for B2B SaaS</a>
+            <a href="/blog/reddit-ads-cost" class="nav-dropdown-item" role="menuitem">How Much Reddit Ads Cost</a>
+            <a href="/blog/reddit-ads-benchmarks" class="nav-dropdown-item" role="menuitem">Reddit Ads Benchmarks</a>
+            <a href="/blog/" class="nav-dropdown-all" role="menuitem">View all guides &rarr;</a>
+            <div class="nav-mega-label is-spaced">Free Tools</div>
+            <a href="/tools/reddit-ads-cost-calculator" class="nav-dropdown-item" role="menuitem">Reddit Ads Cost Calculator</a>
+            <a href="/tools/subreddit-finder" class="nav-dropdown-item" role="menuitem">Subreddit Finder</a>
+            <a href="/reddit-rankings" class="nav-dropdown-item" role="menuitem">Reddit Rankings</a>
+            </div>
+          <div class="nav-mega-divider"></div>
+          <div class="nav-mega-col">
+            <a href="/playbook" class="nav-playbook-promo" role="menuitem">
+              <span class="nav-playbook-eyebrow">Free Download</span>
+              <span class="nav-playbook-title">Reddit Ads Playbook</span>
+              <span class="nav-playbook-sub">Campaign structure, targeting &amp; copy frameworks</span>
+            </a>
+            <div class="nav-mega-label is-spaced">Case Studies</div>
+            <a href="/work/flare" class="nav-dropdown-item" role="menuitem">Cybersecurity SaaS: 74 Leads</a>
+            <a href="/work/simple-booth" class="nav-dropdown-item" role="menuitem">Simple Booth: DTC + B2B</a>
+            <a href="/work/gifting-brand" class="nav-dropdown-item" role="menuitem">Gifting Brand: +114% YoY</a>
+            <a href="/work/restream" class="nav-dropdown-item" role="menuitem">Streaming Platform: CAC &minus;19%</a>
+            <a href="/case-studies" class="nav-dropdown-all" role="menuitem">View all case studies &rarr;</a>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <a href="#get-board" style="display:inline-block; background:#5500DD; color:white; font-size:14px; font-variation-settings:'wdth' 125,'wght' 700; padding:10px 22px; border-radius:100px; text-decoration:none; white-space:nowrap; transition:opacity 0.2s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">Get your Reddit thread board</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#get-board" class="mobile-menu-cta" onclick="closeMobileMenu()">Get your Reddit thread board</a>
+  <a href="/services" class="mobile-menu-link">Services</a>
+  <a href="/process" class="mobile-menu-link">Process</a>
+  <a href="/gallery" class="mobile-menu-link">Creative</a>
+  <a href="/case-studies" class="mobile-menu-link">Case Studies</a>
+  <span class="mobile-menu-section">Reddit Ads</span>
+  <a href="/blog/reddit-ads-b2b-saas" class="mobile-menu-sublink">Reddit Ads for B2B SaaS</a>
+  <a href="/blog/reddit-ads-cost" class="mobile-menu-sublink">How Much Reddit Ads Cost</a>
+  <a href="/blog/reddit-ads-benchmarks" class="mobile-menu-sublink">Reddit Ads Benchmarks</a>
+  <a href="/blog/" class="mobile-menu-all">View all guides &rarr;</a>
+  <span class="mobile-menu-section">Free Tools</span>
+  <a href="/tools/reddit-ads-cost-calculator" class="mobile-menu-sublink">Reddit Ads Cost Calculator</a>
+  <a href="/tools/subreddit-finder" class="mobile-menu-sublink">Subreddit Finder</a>
+  <span class="mobile-menu-section">Case Studies</span>
+  <a href="/work/flare" class="mobile-menu-sublink">Cybersecurity SaaS: 74 Leads</a>
+  <a href="/work/simple-booth" class="mobile-menu-sublink">Simple Booth: DTC + B2B</a>
+  <a href="/work/gifting-brand" class="mobile-menu-sublink">Gifting Brand: +114% YoY</a>
+  <a href="/case-studies" class="mobile-menu-all">View all case studies &rarr;</a>
+  <span class="mobile-menu-section">Services</span>
+  <a href="/reddit-ads-agency" class="mobile-menu-sublink">Reddit Ads Agency</a>
+  <a href="/saas-ads-agency" class="mobile-menu-sublink">SaaS Ads Agency</a>
+  <a href="/b2c-saas-ads" class="mobile-menu-sublink">B2C SaaS Ads</a>
+  <a href="/ecomm-ads-agency" class="mobile-menu-sublink">eComm &amp; DTC Ads</a>
+  <a href="/meta-ads-agency" class="mobile-menu-sublink">Meta Ads</a>
+  <a href="/tiktok-ads-agency" class="mobile-menu-sublink">TikTok Ads</a>
+  <a href="/linkedin-ads-agency" class="mobile-menu-sublink">LinkedIn Ads</a>
+  <a href="/google-ads-agency" class="mobile-menu-sublink">Google Ads</a>
+  <a href="/pinterest-ads-agency" class="mobile-menu-sublink">Pinterest Ads</a>
+  <a href="/snapchat-ads-agency" class="mobile-menu-sublink">Snapchat Ads</a>
+  <a href="/playbook" class="mobile-menu-playbook">📥 Free: Reddit Ads Playbook</a>
+</div>
+
+<section class="rk-hero">
+  <p class="rk-kicker"><a href="/blog">Blog</a> &nbsp;•&nbsp; Measurement</p>
+  <h1 class="rk-h1">Paid social attribution for B2B SaaS: <em>from ad click to closed deal</em></h1>
+  <p class="rk-sub">The four layers that carry a LinkedIn or Reddit click through the CRM to a signed deal, and the reports to judge it by.</p>
+  <figure class="gp-hero-img"><img src="/assets/blog/paid-social-attribution-b2b-saas.jpg" alt="Paid social attribution for B2B SaaS, from ad click to closed deal" width="1600" height="840" loading="eager" fetchpriority="high"></figure>
+</section>
+
+<article class="article-body rk-body">
+  <aside class="rk-toc">
+    <p class="toc-h">On this page</p>
+    <nav><a href="#the-paid-social-attribution-stack-at-a-glance">The Paid Social Attribution Stack at a Glance</a><a href="#why-paid-social-attribution-breaks-in-b2b-saas">Why Paid Social Attribution Breaks in B2B SaaS</a><a href="#layer-1-capture-the-click-before-it-disappears">1. Capture the Click Before It Disappears</a><a href="#layer-2-store-the-touch-on-the-contact-record">2. Store the Touch on the Contact Record</a><a href="#layer-3-connect-the-contact-to-the-deal">3. Connect the Contact to the Deal</a><a href="#layer-4-send-qualified-stages-back-to-the-ad-network">4. Send Qualified Stages Back to the Ad Network</a><a href="#which-attribution-model-should-you-report-on">Which Attribution Model Should You Report On?</a><a href="#how-to-compare-campaigns-by-cost-per-opportunity">How to Compare Campaigns by Cost per Opportunity</a><a href="#how-to-set-up-the-stack-in-30-days">How to Set Up the Stack in 30 Days</a><a href="#what-to-check-each-week-and-each-quarter">What to Check Each Week and Each Quarter</a><a href="#faq">FAQ</a></nav>
+  </aside>
+
+  <div class="rk-main">
+    <p class="rk-mby">By <b>Jorge Macías</b>, founder of The GTM Engineering Company, in partnership with Skip the Noise Media &nbsp;·&nbsp; Dec 28, 2026</p>
+    <p>Paid social attribution for B2B SaaS comes down to four connected layers: capture the click, store it on the contact, tie the contact to a deal, and send the outcome back to the ad network. If one layer is missing, the report stops at cost per lead.</p>
+    <p>The deal usually closes months after the click, in a different system from the one that recorded it. Skip the Noise sees this from the media side. Across its Reddit campaigns, ROI measured with CRM data comes out higher than the dashboard reports, with <a href="#" target="_blank" rel="noopener">an average gap of 30 to 50%</a>. My team works on the other side, inside the CRM, where that gap gets closed.</p>
+    <div class="gp-tldr"><p class="gp-tldr-h">TL;DR</p>
+    <ul>
+    <li>Save the first touch in its own fields and never overwrite it.</li>
+    <li>Native lead forms skip your website, so UTMs and cookies miss them. Use hidden fields.</li>
+    <li>Check company names and deal associations before you compare attribution models.</li>
+    <li>Send qualified stages back to LinkedIn, because a form fill says little about deal quality.</li>
+    <li>Judge campaigns on cost per opportunity after about 90 days.</li>
+    </ul>
+    </div><!--tldr-->
+    <h2 id="the-paid-social-attribution-stack-at-a-glance">The Paid Social Attribution Stack at a Glance</h2>
+    <div class="rk-tablewrap"><table class="rk-table">
+<thead><tr><th>Layer</th><th>What it does</th><th>Where it lives</th><th>How it usually breaks</th></tr></thead>
+<tbody><tr><td><b>1. Capture</b></td><td>Records the campaign, ad and click ID</td><td>Landing page or lead form</td><td>The form has no hidden fields</td></tr><tr><td><b>2. Store</b></td><td>Writes first and latest touch to the contact</td><td>HubSpot or Salesforce</td><td>A second visit overwrites the first</td></tr><tr><td><b>3. Connect</b></td><td>Links contact, company and deal</td><td>CRM associations</td><td>The deal has no contact attached</td></tr><tr><td><b>4. Return</b></td><td>Sends qualified stages to the ad network</td><td>Conversions API</td><td>Only form fills are sent</td></tr></tbody></table></div>
+    <figure class="gp-fig"><img src="/assets/blog/paid-social-attribution-b2b-saas-flow.gif" alt="One click followed to revenue: capture the click ID and UTMs, store a locked first touch, connect the contact to the deal, return the qualified stage through the Conversions API" width="1000" height="500" loading="lazy" decoding="async"></figure>
+    <h2 id="why-paid-social-attribution-breaks-in-b2b-saas">Why Paid Social Attribution Breaks in B2B SaaS</h2>
+    <p>Paid social has a harder job in B2B than in ecommerce. An online store can often match a click to a purchase in the same session. A software deal may need demos, a security review and a signature, and the person who clicked may not be the person who signs.</p>
+    <p>Three gaps open up along the way. The ad network stops counting when its attribution window closes, and Reddit's default is 28 days after a click. The website loses track of a visitor who comes back on another device. The CRM knows about the deal, but often has no record of the ad.</p>
+    <p>Each system is right about the part it can see. The job is to carry one set of campaign details from the first system to the last, so that a closed deal still shows the ad that started it.</p>
+    <h2 id="layer-1-capture-the-click-before-it-disappears">Layer 1: Capture the Click Before It Disappears</h2>
+    <p>A paid social lead reaches you in one of two ways, and each needs its own setup. The first is a click to your landing page. The second is a native lead form that opens inside LinkedIn, where your website never sees the visitor.</p>
+    <p>For landing pages, pass the UTM values and the click ID into hidden form fields. LinkedIn adds a click ID called li_fat_id to your URLs once <a href="#" target="_blank" rel="noopener">enhanced conversion tracking is enabled</a>. Its cookie lasts 30 days from the latest ad click, but LinkedIn keeps the match to the member for 365 days. Save the ID in the CRM and you can still use it after the cookie is gone.</p>
+    <p>For native forms, add <a href="#" target="_blank" rel="noopener">hidden fields to the Lead Gen Form</a> for campaign, ad set and offer. Then submit a test lead and check that each value lands in the CRM. HubSpot says new leads can take <a href="#" target="_blank" rel="noopener">up to two hours to sync</a>, so set your follow-up alerts with that delay in mind.</p>
+    <h3>Name Campaigns the Same Way Everywhere</h3>
+    <p>Attribution reports group by text, so LinkedIn, linkedin and linkedin-ads can become three separate sources. Agree on one naming pattern before launch, and keep it where both the media buyer and the CRM owner can see it. Use lowercase, hyphens and no spaces.</p>
+    <p>For Reddit, Skip the Noise puts the subreddit in utm_term, which shows which communities send qualified traffic. The same slot can hold the audience name on LinkedIn. Set utm_medium to paid-social on both networks, so that one filter returns every paid social lead.</p>
+    <p>Avoid renaming campaigns after launch. HubSpot <a href="#" target="_blank" rel="noopener">does not update the utm_campaign value</a> automatically when an ad campaign is renamed, so your other tools can keep reporting under the old name.</p>
+    <h3>Test Both Paths Before You Spend</h3>
+    <p>Run one test lead through each path before the budget goes live. For the landing page, open the ad's full URL with its UTM values, fill in the form and find the contact in the CRM. For the native form, submit a test lead from the ad account. Check the source, campaign and form name on both records, and the click ID on the landing page one.</p>
+    <p>Repeat the test whenever someone edits a form. A deleted hidden field raises no error: the leads keep arriving, and only the attribution goes missing.</p>
+    <h2 id="layer-2-store-the-touch-on-the-contact-record">Layer 2: Store the Touch on the Contact Record</h2>
+    <p>CRM attribution fails when a single "source" field tries to do every job. A buyer clicks a Reddit ad in March, returns through branded search in May, and the field now says organic. The Reddit campaign looks like it produced nothing.</p>
+    <p>Create separate fields for the first and latest touch. Lock the first set so that no form or import can change it.</p>
+    <div class="rk-tablewrap"><table class="rk-table">
+<thead><tr><th>Field</th><th>Example</th><th>Rule</th></tr></thead>
+<tbody><tr><td><b>First touch source</b></td><td>reddit</td><td>Write once</td></tr><tr><td><b>First touch campaign</b></td><td>q1-security-leaders</td><td>Write once</td></tr><tr><td><b>First touch content</b></td><td>ad-07</td><td>Write once</td></tr><tr><td><b>Latest touch source</b></td><td>google</td><td>Update on every new visit</td></tr><tr><td><b>Ad click ID</b></td><td>li_fat_id value</td><td>Keep the most recent</td></tr><tr><td><b>Self-reported source</b></td><td>"Saw you on Reddit"</td><td>Buyer's own words, never edited</td></tr></tbody></table></div>
+    <p>The last row matters for anyone who saw an ad and never clicked. Tracking cannot record that person, but a "How did you hear about us?" question on the demo form can.</p>
+    <h3>How to Lock First Touch Fields in HubSpot</h3>
+    <p>Custom fields keep the campaign and ad names in your own format. The build takes three steps:</p>
+    <ul>
+    <li>Create one hidden form field for each UTM value, plus a matching first touch and latest touch field on the contact.</li>
+    <li>Build a workflow that starts when the UTM source has a value and the first touch source is empty. It copies the UTM values into the first touch fields.</li>
+    <li>Add a second workflow that updates the latest touch fields after every form submission.</li>
+    </ul>
+    <p>The "is empty" condition does the locking. Once the first touch has a value, the workflow never writes to it again. Limit edit rights on those fields to admins, so that a rep cannot replace them by accident.</p>
+    <p>In Salesforce, the same logic fits in a record-triggered flow on leads and contacts. Map the fields for lead conversion too, or the values stay behind on the old lead record.</p>
+    <h2 id="layer-3-connect-the-contact-to-the-deal">Layer 3: Connect the Contact to the Deal</h2>
+    <p>Closed-loop attribution depends on the link between contact, company and deal. If a rep creates a deal without attaching the person who clicked the ad, the revenue has no source. Make a primary contact mandatory at deal creation, and fix this before you buy an attribution tool.</p>
+    <p>Record quality is the second problem. In one B2B SaaS client's HubSpot, only 20.8% of about 57,000 contacts had a company name when we started. After a backfill, 77.6% did. You can't report pipeline by account when four out of five contacts have no company, so put <a href="#" target="_blank" rel="noopener">CRM data hygiene</a> ahead of dashboards.</p>
+    <figure class="gp-fig"><img src="/assets/blog/paid-social-attribution-b2b-saas-fields.gif" alt="Contact fields filled before and after a backfill: company name 20.8% to 77.6%, LinkedIn URL 8.7% to 79.1%, job title 21.5% to 61.4%" width="1000" height="500" loading="lazy" decoding="async"></figure>
+    <p>Personal email addresses need the same care. For another client, we matched inbound leads who signed up with a personal address to their real companies. That recovered 1 in 5 inbound leads as qualified.</p>
+    <h3>Read Attribution at the Account Level</h3>
+    <p>Several people at one company can see or click your ads before anyone books a call. An engineer clicks a Reddit ad, a manager fills in the demo form, and a director joins the second meeting. If only the manager is attached to the deal, the engineer's click never reaches the report.</p>
+    <p>Ask reps to add every known attendee to the deal after each meeting. Then build a list of companies that have an open deal and at least one contact with a paid social first touch. That list shows where ads reached the account, even when the click belonged to someone else.</p>
+    <p>Check create dates as well. HubSpot's W-shaped model returns no values when a deal is older than its contacts, which happens when reps open the deal first and add people later.</p>
+    <h2 id="layer-4-send-qualified-stages-back-to-the-ad-network">Layer 4: Send Qualified Stages Back to the Ad Network</h2>
+    <p>An ad network optimizes toward the event you send it. If that event is a form fill, you get more people who fill in forms. Send the stage your sales team cares about.</p>
+    <p>HubSpot can <a href="#" target="_blank" rel="noopener">send lifecycle stage changes to LinkedIn</a> through the Conversions API. Two limits affect B2B teams. Only stage changes made after you create the event are counted, and the lookback window defaults to 90 days. If your leads take longer than that to qualify, LinkedIn supports 180 and 365-day windows for <a href="#" target="_blank" rel="noopener">some conversion types</a>, including qualified leads.</p>
+    <p>Reddit ads attribution is more limited here. HubSpot's setup guide for <a href="#" target="_blank" rel="noopener">Reddit conversion events</a> is built around form submissions. Start with those, and judge Reddit lead quality in your CRM reports.</p>
+    <h3>Choose One Stage and Send It Quickly</h3>
+    <p>Pick the earliest stage that a salesperson has confirmed. In B2B SaaS that is usually the sales qualified lead or the opportunity. Closed won says the most about value, but few campaigns produce enough closed deals for an ad network to learn from.</p>
+    <p>Speed counts too. LinkedIn asks for conversions in real time, or within a day. If reps update their stages in one batch on Friday afternoon, the signal arrives late. Set a rule that the stage changes on the same day as the call.</p>
+    <p>If the Insight Tag already sends the same event, set up deduplication so that LinkedIn counts it once. Before you turn anything on, confirm that your privacy notice and consent settings cover sharing contact data with ad networks. HubSpot's Reddit setup asks you to choose a consent property for this purpose.</p>
+    <h2 id="which-attribution-model-should-you-report-on">Which Attribution Model Should You Report On?</h2>
+    <p>Different models answer different questions, so report on two and label them clearly. Take a hypothetical $30,000 deal with four touches: a Reddit ad click, a branded search that led to a demo form, a LinkedIn ad click, and a sales meeting that created the deal. The table uses <a href="#" target="_blank" rel="noopener">HubSpot's model definitions</a>.</p>
+    <div class="rk-tablewrap"><table class="rk-table">
+<thead><tr><th>Model</th><th>Reddit ad</th><th>Branded search</th><th>LinkedIn ad</th><th>Sales meeting</th></tr></thead>
+<tbody><tr><td><b>First touch</b></td><td>$30,000</td><td>$0</td><td>$0</td><td>$0</td></tr><tr><td><b>Linear</b></td><td>$7,500</td><td>$7,500</td><td>$7,500</td><td>$7,500</td></tr><tr><td><b>W-shaped</b></td><td>$9,000</td><td>$9,000</td><td>$3,000</td><td>$9,000</td></tr><tr><td><b>Last touch</b></td><td>$0</td><td>$0</td><td>$0</td><td>$30,000</td></tr></tbody></table></div>
+    <p>First touch shows which campaigns bring in new buyers. W-shaped shows what moved them to a deal, although it needs a deal in the CRM to work. Last touch would tell you to cut both ad budgets. Our guide to <a href="#" target="_blank" rel="noopener">B2B sales attribution</a> covers the choice of model in more detail.</p>
+    <p>LinkedIn ads attribution has a second trap: the network's own report and your CRM will never match. They use different windows and count different events. Use the ad network's numbers to compare ads with each other, and the CRM's numbers to set budgets.</p>
+    <h2 id="how-to-compare-campaigns-by-cost-per-opportunity">How to Compare Campaigns by Cost per Opportunity</h2>
+    <p>Cost per lead rewards the campaign with the cheapest form fills. Cost per opportunity shows what you pay for a deal that sales has accepted. The two can rank the same campaigns in opposite order, as in this hypothetical quarter.</p>
+    <div class="rk-tablewrap"><table class="rk-table">
+<thead><tr><th><b>Metric</b></th><th><b>Campaign A</b></th><th><b>Campaign B</b></th></tr></thead>
+<tbody><tr><td><b>Spend</b></td><td>$60,000</td><td>$60,000</td></tr><tr><td><b>Leads</b></td><td>600</td><td>300</td></tr><tr><td><b>Cost per lead</b></td><td>$100</td><td>$200</td></tr><tr><td><b>Opportunities</b></td><td>30</td><td>45</td></tr><tr><td><b>Lead to opportunity rate</b></td><td>5%</td><td>15%</td></tr><tr><td><b>Cost per opportunity</b></td><td>$2,000</td><td>$1,333</td></tr></tbody></table></div>
+    <p>Campaign A looks twice as good on cost per lead. Campaign B costs a third less per opportunity, because its leads turn into opportunities at three times the rate. A team that reads only the ad dashboard would move budget to the wrong campaign.</p>
+    <p>Give both campaigns the same time to mature, and group opportunities by the date the lead arrived. Otherwise a campaign that launched last month looks worse than one that has run all year. With fewer than ten opportunities per campaign, treat any difference as a hint and keep collecting data.</p>
+    <h2 id="how-to-set-up-the-stack-in-30-days">How to Set Up the Stack in 30 Days</h2>
+    <p>Plan the build as four weekly blocks, one for each layer. The order matters, because each block relies on data from the one before it.</p>
+    <div class="rk-tablewrap"><table class="rk-table">
+<thead><tr><th><b>Week</b></th><th><b>Work</b></th><th><b>Done when</b></th></tr></thead>
+<tbody><tr><td><b>1. Capture</b></td><td>Naming rules, hidden fields and test leads</td><td>Test leads arrive with every value filled in</td></tr><tr><td><b>2. Store</b></td><td>First and latest touch fields, plus workflows</td><td>A second visit leaves the first touch unchanged</td></tr><tr><td><b>3. Connect</b></td><td>Required deal contact and company backfill</td><td>Every new deal has a contact and a company</td></tr><tr><td><b>4. Return</b></td><td>Conversion events and two reports</td><td>LinkedIn receives its first qualified stage</td></tr></tbody></table></div>
+    <p>Leads that arrived before the build will have gaps. Fill those gaps only where you have proof, such as a campaign name in an old form export, and mark the rest as unknown. A visible unknown is safer than a guess that ends up in a budget meeting.</p>
+    <p>Name one owner for the whole stack. Media buyers look after the ads and sales operations looks after the CRM, so a broken hidden field can go unnoticed for weeks if nobody is responsible for both sides.</p>
+    <h2 id="what-to-check-each-week-and-each-quarter">What to Check Each Week and Each Quarter</h2>
+    <p>Weekly checks catch broken tracking. Quarterly checks decide budget. Skip the Noise tells LinkedIn clients to <a href="#" target="_blank" rel="noopener">plan on 90 days</a>, because a 30-day read says plenty about cost per lead and almost nothing about pipeline quality.</p>
+    <ul>
+    <li><b>Every week:</b> the share of new paid leads with a first touch campaign filled in. Look into anything under 90%.</li>
+    <li><b>Every week:</b> new deals with no contact attached, sent to the rep who owns them.</li>
+    <li><b>Every month:</b> cost per opportunity by campaign, next to cost per lead.</li>
+    <li><b>Every quarter:</b> closed revenue by first touch and by W-shaped, compared with what buyers told you on the form.</li>
+    </ul>
+    <h2 id="faq">FAQs About Paid Social Attribution</h2>
+<div class="faq-block">
+    <div class="faq-q"><h3>What is paid social attribution?</h3>
+    <p>Paid social attribution is the process of linking ads on networks such as LinkedIn and Reddit to the leads, deals and revenue that follow. In B2B SaaS that work happens in the CRM, because the sale closes there, often months after the click.</p></div>
+    <div class="faq-q"><h3>Why do LinkedIn and my CRM show different numbers?</h3>
+    <p>LinkedIn and your CRM show different numbers because they count different things. LinkedIn can credit a conversion to someone who only viewed an ad, while a CRM records known contacts and tracked visits. Compare trends in each one and set budgets from the CRM.</p></div>
+    <div class="faq-q"><h3>Can I set up paid social attribution without an attribution tool?</h3>
+    <p>Yes, you can set up paid social attribution with hidden form fields, locked first touch fields and required deal contacts in HubSpot or Salesforce. Some built-in reports depend on your plan. In HubSpot, for example, <a href="#" target="_blank" rel="noopener">deal create attribution</a> needs Marketing Hub Enterprise.</p></div>
+    <div class="faq-q"><h3>How long should I wait before judging a paid social campaign?</h3>
+    <p>Wait about 90 days before judging a paid social campaign on pipeline, and longer if your sales cycle is longer. Cost per lead and tracking errors are visible in the first weeks, so fix those early.</p></div>
+    <div class="faq-q"><h3>Should B2B SaaS companies count view-through conversions?</h3>
+    <p>B2B SaaS companies should leave view-through conversions out of budget decisions. Skip the Noise recommends <a href="#" target="_blank" rel="noopener">turning them off for Reddit</a>, because the network can take credit for anyone who saw an ad and later converted through another channel. Track them in a separate report if you want a sense of reach.</p></div>
+    <div class="faq-q"><h3>What is the difference between UTM parameters and a click ID?</h3>
+    <p>UTM parameters describe the campaign, while a click ID identifies one specific click. You write the UTM values yourself, and they feed your own reports. The ad network creates the click ID and uses it to match a later conversion to the person who clicked. B2B teams need both.</p></div>
+
+    <div class="gp-bio">
+      <h2 id="about-the-author">About the author</h2>
+      <p><b>Jorge Macías</b> is the founder of <a href="#" target="_blank" rel="noopener">The GTM Engineering Company</a>, which builds enrichment, scoring and routing inside the HubSpot and Salesforce accounts of B2B SaaS teams. He is a Y Combinator alumnus (S18), a member of the Clay Expert Program and an instructor at GTM Engineer School.</p>
+    </div>
+  </div>
+
+  <aside class="rk-side">
+    <div class="rk-author">
+      <span class="av">JM</span>
+      <div><p class="an">by <a href="https://gtm-engineering.io" target="_blank" rel="noopener">Jorge Macías</a></p><p class="ad">Dec 28, 2026 &nbsp;•&nbsp; 12 min read</p></div>
+    </div>
+    <div class="rk-cta rk-cta-side">
+      <p class="cta-h">Running paid social for B2B?</p>
+      <p>We run LinkedIn and Reddit ads for B2B SaaS and judge them on pipeline, not cost per lead.</p>
+      <a href="/linkedin-ads-agency">See how we run LinkedIn ads</a>
+    </div>
+  </aside>
+</article>
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.rk-toc nav a'));
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  var heads = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  function spy() {
+    var cur = heads[0];
+    heads.forEach(function (h) { if (h.getBoundingClientRect().top < 260) cur = h; });
+    links.forEach(function (a) { a.classList.remove('on'); });
+    if (cur) map[cur.id].classList.add('on');
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
+})();
+</script>
+
+<!-- Booking modal -->
+<div class="cal-modal" id="cal-modal">
+  <div class="cal-modal-content">
+    <button class="cal-modal-close" onclick="document.getElementById('cal-modal').classList.remove('open')">&times;</button>
+    <iframe src="https://cal.com/skipthenoise/30min" style="width:100%;height:600px;border:none;" title="Book a call"></iframe>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 Skip the Noise Media &middot; Reddit Certified Partner</p>
+  <p><a href="mailto:sales@skipthenoisemedia.com">sales@skipthenoisemedia.com</a></p>
+  <p style="font-size:13px; margin-top:8px;"><a href="/privacy">Privacy Policy</a> &middot; <a href="/cookies">Cookie Policy</a> &middot; <a href="/terms">Terms of Service</a></p>
+</footer>
+<script>
+// Nav scroll + hamburger + dropdown
+(function() {
+  var nav = document.querySelector('.nav');
+  if (nav) {
+    window.addEventListener('scroll', function() {
+      nav.classList.toggle('scrolled', window.scrollY > 80);
+    }, { passive: true });
+  }
+  var hamburger = document.getElementById('hamburger');
+  var mobileMenu = document.getElementById('mobile-menu');
+  if (hamburger && mobileMenu) {
+    hamburger.addEventListener('click', function() {
+      var open = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+  }
+  var dropdownTrigger = document.querySelector('.nav-dropdown-trigger');
+  var navDropdown = document.querySelector('.nav-dropdown');
+  if (dropdownTrigger && navDropdown) {
+    dropdownTrigger.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var isOpen = navDropdown.classList.toggle('open');
+      dropdownTrigger.setAttribute('aria-expanded', isOpen);
+    });
+    document.addEventListener('click', function() {
+      navDropdown.classList.remove('open');
+      dropdownTrigger.setAttribute('aria-expanded', 'false');
+    });
+    navDropdown.addEventListener('click', function(e) { e.stopPropagation(); });
+  }
+})();
+function closeMobileMenu() {
+  var mm = document.getElementById('mobile-menu');
+  var hb = document.getElementById('hamburger');
+  if (mm) mm.classList.remove('open');
+  if (hb) hb.classList.remove('open');
+  document.body.style.overflow = '';
+}
+</script>
+</body>
+</html>
